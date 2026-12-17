@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tomato: #d95745;
+  --color-tomato-dark: #b8412f;
+  --color-cream: #f5e8d2;
+  --color-paper: #fbf5ea;
+  --color-sage: #789477;
+  --color-gold: #e8c878;
+  --color-winter: #a8b8c9;
+  --color-cocoa: #493a32;
+  --color-film: #2b221d;
+  --font-heading: var(--font-baloo), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cream);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  color: var(--color-cocoa);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(60rem 30rem at 110% -10%, rgb(232 200 120 / 0.35), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 110%, rgb(217 87 69 / 0.12), transparent 60%),
+    var(--color-cream);
+  background-attachment: fixed;
+}
+
+/* Paper grain + soft film grain; never intercepts taps. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tomato);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 35mm sprocket holes, used on film strip edges */
+.sprockets {
+  height: 14px;
+  background-image: radial-gradient(circle, var(--color-cream) 0 3.2px, transparent 3.8px);
+  background-size: 16px 14px;
+  background-position: center;
+  opacity: 0.85;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -10vh, 0); }
+  to { transform: translate3d(var(--drift, 20px), 110vh, 0); }
+}
+.flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: var(--color-winter);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7);
+  animation: snow-fall linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flake { display: none; }
+  .twinkle { animation: none; }
 }

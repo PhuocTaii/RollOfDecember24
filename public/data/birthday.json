@@ -1,0 +1,102 @@
+{
+  "recipient": {
+    "name": "Phúc An",
+    "nickname": "Cà Chua",
+    "birthday": "2026-12-24"
+  },
+  "site": {
+    "title": "A Roll of December 24",
+    "tagline": "A little roll of memories, made for you.",
+    "opening": {
+      "eyebrow": "A little something for you",
+      "heading": "Someone has a special day today…",
+      "cta": "Develop your surprise 📸"
+    }
+  },
+  "filmRoll": {
+    "title": "A little roll for you",
+    "frames": [
+      {
+        "id": "frame-001",
+        "order": 1,
+        "label": "The First Frame",
+        "wish": {
+          "title": "A little wish for you",
+          "content": "Mong rằng tuổi mới của em sẽ giống như một cuộn film thật đẹp — có những khung hình rực rỡ, những khoảnh khắc bất ngờ, và cả những tấm ảnh hơi out nét nhưng vẫn đáng giữ lại."
+        },
+        "memory": {
+          "image": "/images/frames/frame-001.webp",
+          "caption": "Worth keeping forever."
+        },
+        "ornament": {
+          "type": "star"
+        }
+      },
+      {
+        "id": "frame-002",
+        "order": 2,
+        "label": "Ordinary Days",
+        "wish": {
+          "title": "A little wish for you",
+          "content": "Mong em luôn tìm thấy những điều thú vị trong những ngày bình thường, gặp được thật nhiều người dễ thương, đi đến những nơi mới và có thật nhiều câu chuyện để kể."
+        },
+        "memory": {
+          "image": "/images/frames/frame-002.webp",
+          "caption": "A moment worth keeping."
+        },
+        "ornament": {
+          "type": "tree"
+        }
+      },
+      {
+        "id": "frame-003",
+        "order": 3,
+        "label": "Next Frames",
+        "wish": {
+          "title": "A little wish for you",
+          "content": "Nếu cuộc sống là một cuộn film, thì mong rằng những frame tiếp theo của bé An sẽ luôn đầy màu sắc, ánh sáng đẹp và những điều đáng nhớ."
+        },
+        "memory": {
+          "image": "/images/frames/frame-003.webp",
+          "caption": "Good light, good people."
+        },
+        "ornament": {
+          "type": "camera"
+        }
+      },
+      {
+        "id": "frame-004",
+        "order": 4,
+        "label": "Stay Red",
+        "wish": {
+          "title": "A little note for you",
+          "content": "À, và mong em sẽ luôn là quả Cà Chua luôn đỏ mọng, vui vẻ, không bị héo dù mùa đông có lạnh đến đâu. 🍅"
+        },
+        "memory": {
+          "image": "/images/frames/frame-004.webp",
+          "caption": "Little tomato, big smile."
+        },
+        "ornament": {
+          "type": "tomato"
+        }
+      }
+    ]
+  },
+  "finalScene": {
+    "frameLabel": "FRAME 024 — THE END OF THIS ROLL",
+    "revealCta": "Develop the last frame 📸",
+    "letterCta": "Read one last note",
+    "title": "And now, the next frame is yours.",
+    "paragraphs": [
+      "The roll may end here, but your story doesn't.",
+      "There are still places you haven't been, sunsets you haven't seen, people you haven't met, and little moments waiting to become your favorite memories.",
+      "So take your time, enjoy the view, and don't forget to look up from the camera every once in a while.",
+      "The best things in life aren't always the ones we capture."
+    ],
+    "signOff": "Here's to everything waiting for you, bé An.",
+    "birthdayWish": "Happy Birthday, Phúc An. 🍅",
+    "closingHeadline": "The roll ends here.",
+    "closingEmphasis": "Your story goes on. ✨",
+    "footer": "Happy Birthday, Phúc An · December 24"
+  }
+}
