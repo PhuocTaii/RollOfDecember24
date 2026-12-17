@@ -87,3 +87,7 @@ export function formatBirthday(iso?: string): string | undefined {
 }
 
 export const frameNumber = (order: number) => String(order).padStart(3, "0");
+
+/** Prefix root-relative paths ("/images/a.webp") with the deploy base path (GitHub Pages subfolder). */
+export const withBase = (path: string) =>
+  path.startsWith("/") && !path.startsWith("//") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}` : path;

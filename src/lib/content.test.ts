@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseContent, formatBirthday, frameNumber } from "./content";
+import { parseContent, formatBirthday, frameNumber, withBase } from "./content";
 
 test("real birthday.json parses", () => {
   const c = parseContent(JSON.parse(readFileSync("public/data/birthday.json", "utf8")));
@@ -39,4 +39,13 @@ test("date + frame helpers", () => {
   assert.equal(formatBirthday("2026-12-24"), "December 24");
   assert.equal(formatBirthday("nonsense"), undefined);
   assert.equal(frameNumber(7), "007");
+});
+
+test("withBase prefixes only root-relative paths", () => {
+  process.env.NEXT_PUBLIC_BASE_PATH = "/Repo";
+  assert.equal(withBase("/images/a.webp"), "/Repo/images/a.webp");
+  assert.equal(withBase("https://x.com/a.png"), "https://x.com/a.png");
+  assert.equal(withBase("//cdn/a.png"), "//cdn/a.png");
+  delete process.env.NEXT_PUBLIC_BASE_PATH;
+  assert.equal(withBase("/images/a.webp"), "/images/a.webp");
 });

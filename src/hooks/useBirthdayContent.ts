@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { parseContent } from "@/lib/content";
+import { parseContent, withBase } from "@/lib/content";
 import type { BirthdayContent } from "@/lib/types";
 
 type State =
@@ -14,7 +14,7 @@ export function useBirthdayContent() {
 
   useEffect(() => {
     let alive = true;
-    fetch("/data/birthday.json", { cache: "no-store" })
+    fetch(withBase("/data/birthday.json"), { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

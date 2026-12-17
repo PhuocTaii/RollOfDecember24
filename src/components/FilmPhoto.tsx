@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withBase } from "@/lib/content";
 
 type Props = { src?: string; alt: string; className?: string; eager?: boolean };
 
@@ -25,7 +26,7 @@ export function FilmPhoto({ src, alt, className = "", eager = false }: Props) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- plain <img> keeps the onError fallback simple for static files
     <img
-      src={src}
+      src={withBase(src)}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"

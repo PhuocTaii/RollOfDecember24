@@ -32,4 +32,8 @@ Optional `thumbnail` per frame for a smaller gallery image (falls back to `memor
 
 ## Deploy
 
-Push to GitHub and import into Vercel, no config needed.
+GitHub Pages: `.github/workflows/deploy.yml` builds a static export (`out/`) on every push to `main` and publishes it.
+One-time setup: repo **Settings → Pages → Source → GitHub Actions**.
+The site lives at `https://<user>.github.io/<repo>/`; the workflow sets `NEXT_PUBLIC_BASE_PATH=/<repo>` so data and image paths resolve.
+
+Preview the static build locally: `npm run build && npx serve out`.
