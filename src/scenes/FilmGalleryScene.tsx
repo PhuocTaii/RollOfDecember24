@@ -52,9 +52,9 @@ export function FilmGalleryScene({ content, discovered, onDiscover, onFinish }: 
         }}
         aria-label="A little tomato is hiding here"
         className="fixed right-3 top-3 z-20 rounded-full sm:right-8"
-        // wiggle every few seconds until first tap: hover doesn't exist on phones
-        animate={found || reduce ? { rotate: 6 } : { rotate: [6, -10, 12, -6, 6] }}
-        transition={found || reduce ? undefined : { duration: 0.7, repeat: Infinity, repeatDelay: 3.5 }}
+        // wiggle every few seconds: hover doesn't exist on phones
+        animate={reduce ? { rotate: 6 } : { rotate: [6, -10, 12, -6, 6] }}
+        transition={reduce ? undefined : { duration: 0.7, repeat: Infinity, repeatDelay: 3.5 }}
         whileHover={{ rotate: 12, scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >
