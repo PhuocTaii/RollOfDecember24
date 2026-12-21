@@ -7,7 +7,7 @@ type Props = {
   src?: string;
   alt: string;
   caption?: string;
-  meta?: string;
+  meta?: string[];
   developed: boolean;
   onOpen?: () => void;
 };
@@ -43,7 +43,14 @@ export function Polaroid({ src, alt, caption, meta, developed, onOpen }: Props) 
         {developed ? (caption ?? "Worth keeping forever.") : "Developing your memories…"}
       </figcaption>
       {meta && (
-        <p className="mt-1 text-center font-mono text-[10px] tracking-[0.25em] text-cocoa/55">{meta}</p>
+        <div className="-mx-3 -mb-4 mt-3 bg-film pb-1.5">
+          <div className="sprockets" aria-hidden />
+          <p className="flex justify-between px-3 font-mono text-[10px] tracking-[0.25em] text-gold">
+            {meta.map((m, i) => (
+              <span key={i}>{m}</span>
+            ))}
+          </p>
+        </div>
       )}
     </motion.figure>
   );

@@ -22,7 +22,8 @@ export function FrameModal({ frame, onClose }: Props) {
   const num = frameNumber(frame.order);
   const { memory } = frame;
   const hasMemory = !!(memory.image || memory.caption || memory.description);
-  const meta = `FRAME ${num}${memory.dateLabel ? ` · ${memory.dateLabel.toUpperCase()}` : ""}`;
+  // 35mm edge markings: frame code, date (or film speed), frame number
+  const meta = [`▸ ${num}A`, memory.dateLabel?.toUpperCase() ?? "ISO 400", num];
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { GiftBox } from "@/components/Decor";
 import { FilmStrip } from "@/components/FilmStrip";
@@ -18,6 +18,8 @@ type Props = {
 export function FilmGalleryScene({ content, discovered, onDiscover, onFinish }: Props) {
   const [active, setActive] = useState<Frame | null>(null);
   const [egg, setEgg] = useState(false);
+  const [found, setFound] = useState(false);
+  const reduce = useReducedMotion();
   const { frames } = content.filmRoll;
   const total = frames.length;
   const seen = frames.filter((f) => discovered.includes(f.id)).length;
@@ -31,7 +33,7 @@ export function FilmGalleryScene({ content, discovered, onDiscover, onFinish }: 
 
   useEffect(() => {
     if (!egg) return;
-    const t = setTimeout(() => setEgg(false), 2600);
+    const t = setTimeout(() => setEgg(false), 7000);
     return () => clearTimeout(t);
   }, [egg]);
 
@@ -42,14 +44,33 @@ export function FilmGalleryScene({ content, discovered, onDiscover, onFinish }: 
       exit={{ opacity: 0, y: -16 }}
       className="relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-12 sm:px-8"
     >
-      <button
+      <motion.button
         type="button"
-        onClick={() => setEgg(true)}
+        onClick={() => {
+          setEgg(true);
+          setFound(true);
+        }}
         aria-label="A little tomato is hiding here"
-        className="absolute right-3 top-3 rotate-6 rounded-full transition hover:rotate-12 active:scale-90 sm:right-8"
+        className="fixed right-3 top-3 z-20 rounded-full sm:right-8"
+        // wiggle every few seconds until first tap: hover doesn't exist on phones
+        animate={found || reduce ? { rotate: 6 } : { rotate: [6, -10, 12, -6, 6] }}
+        transition={found || reduce ? undefined : { duration: 0.7, repeat: Infinity, repeatDelay: 3.5 }}
+        whileHover={{ rotate: 12, scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
       >
         <TomatoSticker size={54} />
-      </button>
+        {!found && (
+          <motion.span
+            aria-hidden
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 2.5 }}
+            className="absolute right-full top-1/2 mr-1 -translate-y-1/2 -rotate-6 whitespace-nowrap rounded-full bg-cocoa px-3 py-1 font-hand text-lg text-paper shadow"
+          >
+            {content.filmRoll.tomatoHint}
+          </motion.span>
+        )}
+      </motion.button>
 
       <header className="flex flex-col items-center text-center">
         <p className="font-hand text-2xl text-tomato">{"Let's see what's on this roll!"}</p>
@@ -103,15 +124,17 @@ export function FilmGalleryScene({ content, discovered, onDiscover, onFinish }: 
       <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
         <AnimatePresence>
           {egg && (
-            <motion.p
+            <motion.button
+              type="button"
               role="status"
+              onClick={() => setEgg(false)}
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10 }}
-              className="rounded-full bg-cocoa px-5 py-3 font-semibold text-paper shadow-lg"
+              className="pointer-events-auto max-w-md rounded-2xl bg-cocoa px-5 py-3 text-center font-semibold leading-snug text-paper shadow-lg"
             >
-              You found a little tomato! 🍅
-            </motion.p>
+              {content.filmRoll.tomatoMessage}
+            </motion.button>
           )}
         </AnimatePresence>
       </div>

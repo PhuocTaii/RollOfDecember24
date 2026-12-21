@@ -23,7 +23,7 @@ export type BirthdayContent = {
     tagline: string;
     opening: { eyebrow: string; heading: string; cta: string };
   };
-  filmRoll: { title: string; frames: Frame[] };
+  filmRoll: { title: string; frames: Frame[]; tomatoHint: string; tomatoMessage: string };
   finalScene: {
     frameLabel: string;
     revealCta: string;

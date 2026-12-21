@@ -61,7 +61,12 @@ export function parseContent(raw: unknown): BirthdayContent {
         cta: str(opening.cta) ?? "Develop your surprise 📸",
       },
     },
-    filmRoll: { title: str(roll.title) ?? "A little roll for you", frames },
+    filmRoll: {
+      title: str(roll.title) ?? "A little roll for you",
+      frames,
+      tomatoHint: str(roll.tomatoHint) ?? "psst… tap me",
+      tomatoMessage: str(roll.tomatoMessage) ?? "You found a little tomato! 🍅",
+    },
     finalScene: {
       frameLabel: str(fin.frameLabel) ?? "THE END OF THIS ROLL",
       revealCta: str(fin.revealCta) ?? "Develop the last frame 📸",

@@ -28,6 +28,7 @@ test("bad frames are dropped, rest sorted, defaults filled", () => {
   assert.equal(c.recipient.nickname, "A");
   assert.equal(c.finalScene.birthdayWish, "Happy Birthday, A. 🍅");
   assert.deepEqual(c.finalScene.paragraphs, []);
+  assert.equal(c.filmRoll.tomatoMessage, "You found a little tomato! 🍅");
 });
 
 test("missing recipient name throws", () => {
